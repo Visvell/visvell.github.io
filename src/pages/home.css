@@ -452,6 +452,7 @@
   position: relative;
   width: 100%;
   max-width: 620px;
+  height: auto; /* the width/height attributes only reserve space; keep the photo square */
   /* the photo's white backdrop melts into the section light: no cut-out edge */
   mix-blend-mode: multiply;
   /* soft edges on every side, so the photo melts into the light instead of sitting in a box */
@@ -720,5 +721,22 @@
   }
   .brief {
     padding: 22px 18px;
+  }
+}
+
+/* phones: founder photo compact, not a full-screen-tall portrait */
+@media (max-width: 860px) {
+  .founder {
+    padding-top: 72px;
+  }
+  .founder-photo {
+    width: min(72vw, 320px);
+    margin: 0 auto;
+  }
+  .founder-photo img {
+    width: 100%;
+  }
+  .founder-text {
+    gap: 16px;
   }
 }

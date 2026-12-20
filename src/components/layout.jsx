@@ -22,11 +22,12 @@ export function Nav({ route, dark = false }) {
     window.addEventListener('keydown', esc)
     return () => window.removeEventListener('keydown', esc)
   }, [open])
+  const closeMenu = () => setOpen(false)
 
   const light = dark && !scrolled
   return (
     <>
-      <header className={`nav ${scrolled ? 'scrolled' : ''} ${dark ? 'on-dark' : ''}`}>
+      <header className={`nav ${scrolled ? "scrolled" : ""} ${dark ? "on-dark" : ""} ${open ? "menu-open" : ""}`}>
         <a href="/" className="brand-mark" aria-label="VISVELL, home">
           <Emblem size={30} mark tone={light ? 'ivory' : 'gold'} title="" />
           <span>VISVELL</span>
@@ -45,7 +46,7 @@ export function Nav({ route, dark = false }) {
         <a href="#contact" className="btn btn-primary nav-cta" onClick={scrollToContact}>
           Start a Project <Arrow size={16} />
         </a>
-        <button className="menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <button className="menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => (open ? closeMenu() : setOpen(true))}>
           <Icon name={open ? 'close' : 'menu'} />
         </button>
       </header>
@@ -57,7 +58,18 @@ export function Nav({ route, dark = false }) {
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1] }}
+            onClick={(e) => e.target.closest('a') && setOpen(false)}
           >
+            <div className="mobile-menu-top">
+              <a href="/" className="brand-mark" aria-label="VISVELL, home">
+                <Emblem size={30} mark tone="gold" title="" />
+                <span>VISVELL</span>
+              </a>
+              <button className="menu-close" aria-label="Close menu" onClick={closeMenu}>
+                <Icon name="close" />
+                <span>Close</span>
+              </button>
+            </div>
             <a className="big" href="/">
               <span>00</span>Home
             </a>

@@ -1278,3 +1278,39 @@ button {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* mobile menu: its own top bar with logo and a clear Close button */
+.mobile-menu {
+  padding-top: 22px;
+  overflow-y: auto;
+}
+.mobile-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(24px, 6vh, 56px);
+}
+.mobile-menu-logo img {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+.menu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+/* while the menu is open it has its own logo + Close bar, so the page bar steps aside */
+.nav.menu-open {
+  visibility: hidden;
+}
