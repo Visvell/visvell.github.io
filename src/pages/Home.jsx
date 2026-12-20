@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring } from 'motion/react'
 import { industries, services } from '../data/services'
 import { site } from '../data/site'
-import { usePrefersReducedMotion } from '../lib/hooks'
+import { useIdleReady, usePrefersReducedMotion } from '../lib/hooks'
 import { portalLayout } from '../lib/portal'
 import { Arrow, Emblem, Reveal, SplitWords } from '../components/ui'
 import { Contact } from '../components/layout'
@@ -83,6 +83,8 @@ function PortalHero() {
   const capRefs = useRef([])
   const [layout, setLayout] = useState(() => portalLayout(window.innerWidth, window.innerHeight))
   const [active, setActive] = useState(-1)
+  // first world loads with the page; the other four once the phone is idle (faster first screen)
+  const later = useIdleReady(400)
 
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] })
   const p = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.35, restDelta: 0.0005 })
@@ -211,8 +213,8 @@ function PortalHero() {
             <figure key={s.id} ref={(el) => (worldRefs.current[i] = el)} className="world" style={i ? { visibility: 'hidden' } : undefined}>
               <img
                 ref={(el) => (imgRefs.current[i] = el)}
-                src={`/media/${s.world}-1200.webp`}
-                srcSet={worldSrcSet(s.world)}
+                src={later ? `/media/${s.world}-1200.webp` : undefined}
+                srcSet={later ? worldSrcSet(s.world) : undefined}
                 sizes="100vw"
                 alt={s.alt}
                 loading={i === 0 ? 'eager' : 'lazy'}
@@ -407,15 +409,25 @@ function Founder() {
 
 export default function Home() {
   const reduced = usePrefersReducedMotion()
+  // Everything below the hero is drawn a moment later, when the phone is idle, so the first screen appears faster.
+  // (Direct links to a section such as /#contact draw it straight away.)
+  const idle = useIdleReady(250)
+  const rest = idle || !!window.location.hash
   return (
     <>
       {reduced ? <StaticHero /> : <PortalHero />}
-      <Manifesto />
-      <Marquee />
-      <Process />
-      <Faq />
-      <Contact />
-      <Founder />
+      {rest ? (
+        <>
+          <Manifesto />
+          <Marquee />
+          <Process />
+          <Faq />
+          <Contact />
+          <Founder />
+        </>
+      ) : (
+        <div style={{ minHeight: "100vh" }} />
+      )}
     </>
   )
 }
