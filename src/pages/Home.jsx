@@ -27,20 +27,20 @@ function HeroCopy({ onSeeWork }) {
   return (
     <div className="portal-copy">
       <div className="wrap">
-        <motion.p className="tagline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.25, duration: 1 }}>
+        <motion.p className="tagline" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15, duration: 0.8 }}>
           <span aria-hidden="true">—</span> {site.tagline} <span aria-hidden="true">—</span>
         </motion.p>
-        <SplitWords id="hero-title" text="Your vision, *Visualized* *in* *Perfection.*" className="display hero-h1" delay={1.3} />
+        <SplitWords id="hero-title" text="Your vision, *Visualized* *in* *Perfection.*" className="display hero-h1" delay={0.2} />
         <motion.p
           className="lead"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.65, duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 0.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           Let audiences experience your space before it exists. We craft hyper-realistic digital environments, CGI films,
           and interactive platforms for the world&rsquo;s finest brands.
         </motion.p>
-        <motion.div className="btn-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.85, duration: 1 }}>
+        <motion.div className="btn-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.8 }}>
           <a className="btn btn-primary" href="#work" onClick={onSeeWork}>
             See the Work <Arrow size={16} />
           </a>
@@ -196,7 +196,7 @@ function PortalHero() {
           <img
             src="/media/portal-1600.webp"
             srcSet={portalSrcSet}
-            sizes={L.phone ? '260vw' : '140vw'}
+            sizes={L.phone ? '150vw' : '140vw'}
             alt="A man in a dark coat walks across floating travertine stones towards a giant glowing stone portal in the clouds"
             fetchPriority="high"
             draggable="false"
@@ -305,7 +305,8 @@ function Manifesto() {
 function Marquee() {
   const list = [...industries, ...industries]
   return (
-    <div className="marquee" aria-label={`Industries we work with: ${industries.join(', ')}`}>
+    <div className="marquee">
+      <p className="sr-only">Industries we work with: {industries.join(', ')}</p>
       <div className="marquee-track" aria-hidden="true">
         {list.map((t, i) => (
           <span key={i}>{t}</span>
@@ -380,7 +381,7 @@ function Founder() {
       <div className="wrap founder-grid">
         <Reveal className="founder-photo">
           <div className="founder-halo" aria-hidden="true" />
-          <img src="/media/founder-1200.webp" srcSet="/media/founder-700.webp 700w, /media/founder-1200.webp 1200w" sizes="(max-width: 860px) 90vw, 45vw" alt="Ritik Mehra, founder of VISVELL, in profile" loading="lazy" />
+          <img src="/media/founder-1200.webp" srcSet="/media/founder-700.webp 700w, /media/founder-1200.webp 1200w" sizes="(max-width: 860px) 90vw, 45vw" alt="Ritik Mehra, founder of VISVELL, in profile" width="648" height="648" loading="lazy" />
         </Reveal>
         <Reveal className="founder-text" delay={0.1}>
           <span className="eyebrow">The founder</span>

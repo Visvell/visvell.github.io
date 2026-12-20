@@ -1205,7 +1205,8 @@ button {
   grid-template-columns: 1.6fr 1fr 1fr;
   gap: 40px;
 }
-.footer h4 {
+.footer h4,
+.footer .footer-h {
   font-family: var(--f-display);
   font-weight: 500;
   font-size: 12px;

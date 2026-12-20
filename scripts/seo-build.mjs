@@ -29,6 +29,11 @@ const faqSchema = {
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 }
 
+// Home only: a static first frame of the hero (photo + headline) that paints before the app's JavaScript runs.
+// React replaces it the moment it starts, so phones see the site almost instantly.
+const bootHero = `<style>.boot{position:fixed;inset:0;overflow:hidden;background:#f3ede4;font-family:'Playfair Display',Georgia,serif}.boot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:69% 45%}.boot:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,254,251,.9),rgba(255,254,251,.6) 30%,rgba(255,254,251,0) 56%)}.boot div{position:relative;z-index:1;padding:0 clamp(20px,4vw,56px);margin-top:34vh;max-width:760px}.boot p{margin:0 0 22px;font:500 13px Inter,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8a6326}.boot .h{margin:0;font-weight:500;font-size:clamp(42px,5.8vw,92px);line-height:1.04;color:#1f1a17}.boot .h span{display:block;color:#a8792f;font-weight:600}@media (max-aspect-ratio:4/5){.boot img{top:auto;height:62%;object-position:70% 100%}.boot:after{background:linear-gradient(180deg,rgba(255,254,251,1) 0,rgba(255,254,251,.85) 38%,rgba(255,254,251,0) 55%)}.boot div{margin-top:104px}.boot .h{font-size:clamp(38px,11vw,52px)}.boot p{font-size:10.5px;letter-spacing:.16em}}</style><div class="boot" aria-hidden="true"><img src="/media/portal-1600.webp" srcset="/media/portal-900.webp 900w, /media/portal-1600.webp 1600w, /media/portal-2400.webp 2400w" sizes="(max-aspect-ratio: 4/5) 150vw, 140vw" alt="" fetchpriority="high"><div><p>— ${site.tagline} —</p><div class="h">Your vision,<span>Visualized in Perfection.</span></div></div></div>`
+let shell = ''
+
 function page({ path, title, desc, schema, body }) {
   const url = `${SITE}${path}`
   let html = base
@@ -42,13 +47,14 @@ function page({ path, title, desc, schema, body }) {
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
   if (schema) html = html.replace('</head>', `    <script type="application/ld+json">${JSON.stringify(schema)}</script>\n  </head>`)
   // readable text for crawlers and AI tools before the app starts (replaced by the app on load)
-  if (body) html = html.replace('<div id="root"></div>', `<div id="root"><div style="position:absolute;left:-9999px">${body}</div></div>`)
+  if (body) html = html.replace('<div id="root"></div>', `<div id="root">${shell}<div style="position:absolute;left:-9999px">${body}</div></div>`)
   return html
 }
 
 const servicesList = services.map((s) => `<li><a href="/${s.path.slice(1)}/">${s.name}</a>: ${esc(s.seoDesc)}</li>`).join('')
 
-// home
+// home (with the static first frame)
+shell = bootHero
 writeFileSync(
   join(dist, 'index.html'),
   page({
@@ -60,6 +66,7 @@ writeFileSync(
   }),
 )
 
+shell = ''
 // one file per service page
 for (const s of services) {
   const dir = join(dist, s.path.slice(1))

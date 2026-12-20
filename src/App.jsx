@@ -1,14 +1,16 @@
-import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import { MotionConfig } from 'motion/react'
 import { usePrefersReducedMotion } from './lib/hooks'
 import { interceptLinks, navigate, useRoute } from './lib/router'
 import { Curtain, Footer, Nav } from './components/layout'
 import { services } from './data/services'
 import { site } from './data/site'
+// Home is part of the first download (no extra round trip before the hero shows)
+import Home from './pages/Home'
 
 // Every page is its own chunk, so the 3D code only loads where it is used.
 const pages = {
-  '/': lazy(() => import('./pages/Home')),
+  '/': Home,
   '/3d-explorer': lazy(() => import('./pages/Walkthroughs')),
   '/visuals-and-motion': lazy(() => import('./pages/VideoImage')),
   '/brand-design': lazy(() => import('./pages/Brand')),
@@ -33,6 +35,8 @@ export default function App() {
   const route = useRoute()
   const reduced = usePrefersReducedMotion()
   const Page = pages[route] || NotFound
+  const firstRoute = useRef(route)
+  const showCurtain = !reduced && route !== firstRoute.current
 
   useEffect(() => {
     const to = legacy[window.location.hash]
@@ -66,7 +70,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
-      {!reduced && <Curtain key={`curtain${route}`} route={route} />}
+      {showCurtain && <Curtain key={`curtain${route}`} route={route} />}
     </MotionConfig>
   )
 }

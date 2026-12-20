@@ -161,7 +161,7 @@ export function Footer() {
             <p style={{ fontSize: 13 }}>{site.city}</p>
           </div>
           <div>
-            <h4>Fields</h4>
+            <h2 className="footer-h">Fields</h2>
             <ul>
               {services.map((s) => (
                 <li key={s.id}>
@@ -171,7 +171,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h2 className="footer-h">Contact</h2>
             <ul>
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
