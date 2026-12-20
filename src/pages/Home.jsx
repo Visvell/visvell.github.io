@@ -411,23 +411,23 @@ export default function Home() {
   const reduced = usePrefersReducedMotion()
   // Everything below the hero is drawn a moment later, when the phone is idle, so the first screen appears faster.
   // (Direct links to a section such as /#contact draw it straight away.)
-  const idle = useIdleReady(250)
-  const rest = idle || !!window.location.hash
+  // One section per idle moment, so the phone never freezes while they are drawn.
+  const sections = [Manifesto, Marquee, Process, Faq, Contact, Founder]
+  const [shown, setShown] = useState(() => (window.location.hash ? sections.length : 0))
+  useEffect(() => {
+    if (shown >= sections.length) return
+    const ric = window.requestIdleCallback || ((cb) => setTimeout(cb, 120))
+    const cic = window.cancelIdleCallback || clearTimeout
+    const id = ric(() => setShown((n) => n + 1), { timeout: 900 })
+    return () => cic(id)
+  }, [shown, sections.length])
   return (
     <>
       {reduced ? <StaticHero /> : <PortalHero />}
-      {rest ? (
-        <>
-          <Manifesto />
-          <Marquee />
-          <Process />
-          <Faq />
-          <Contact />
-          <Founder />
-        </>
-      ) : (
-        <div style={{ minHeight: "100vh" }} />
-      )}
+      {sections.slice(0, shown).map((S, i) => (
+        <S key={i} />
+      ))}
+      {shown < sections.length && <div style={{ minHeight: '100vh' }} />}
     </>
   )
 }
