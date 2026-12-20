@@ -1,0 +1,370 @@
+.w-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 110px 0 60px;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 60% at 75% 50%, #fffdf8 0%, rgba(255, 253, 248, 0) 70%),
+    linear-gradient(180deg, var(--ivory), var(--champagne));
+}
+.w-hero-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 32px;
+  align-items: center;
+}
+.w-title {
+  font-size: clamp(44px, 6vw, 92px);
+}
+.showcase {
+  position: relative;
+  height: min(70vh, 620px);
+  perspective: 1600px;
+}
+.showcase-3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.browser {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.browser-inner {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lift);
+}
+.w-back {
+  width: 62%;
+  right: 0;
+  top: 0;
+}
+.w-mid {
+  width: 60%;
+  left: 4%;
+  top: 14%;
+}
+.w-front {
+  width: 64%;
+  left: 24%;
+  top: 30%;
+}
+.b-chrome {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  background: #f1ece1;
+  border-bottom: 1px solid var(--line);
+}
+.dots {
+  display: flex;
+  gap: 5px;
+}
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d9cfbd;
+}
+.url {
+  flex: 1;
+  height: 18px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 10px;
+  line-height: 18px;
+  padding: 0 10px;
+  color: var(--muted);
+  max-width: 220px;
+}
+.b-view {
+  height: clamp(180px, 22vw, 290px);
+  overflow: hidden;
+  position: relative;
+}
+.b-scroll {
+  animation: site-scroll 14s var(--ease-in-out) infinite alternate;
+}
+.b-scroll.slow {
+  animation-duration: 18s;
+}
+@keyframes site-scroll {
+  0%,
+  15% {
+    transform: translateY(0);
+  }
+  85%,
+  100% {
+    transform: translateY(calc(-100% + clamp(180px, 22vw, 290px)));
+  }
+}
+
+/* mini sites */
+.ms {
+  font-size: 9px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.ms em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  color: var(--gold-light);
+}
+.ms-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  letter-spacing: 0.12em;
+  font-family: var(--f-display);
+}
+.ms-nav b {
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}
+.ms-nav span {
+  color: var(--muted);
+}
+.ms-nav.light {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  color: var(--cream);
+}
+.ms-nav.light span {
+  color: rgba(255, 252, 246, 0.7);
+}
+.ms-hero {
+  height: 150px;
+  margin: 0 10px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  position: relative;
+}
+.ms-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(0deg, rgba(20, 17, 15, 0.7), transparent 60%);
+}
+.ms-hero-t {
+  position: relative;
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--cream);
+}
+.ms-hero-t.dark {
+  color: var(--ink);
+}
+.ms-hero-t.dark em {
+  color: var(--gold-deep);
+}
+.ms-row {
+  display: flex;
+  gap: 8px;
+  padding: 12px 10px;
+}
+.ms-stat {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--muted);
+}
+.ms-stat b {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--ink);
+}
+.ms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0 10px;
+}
+.ms-grid span {
+  aspect-ratio: 3/4;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+}
+.ms-cta {
+  margin: 12px 10px;
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: var(--emerald);
+  color: var(--cream);
+  font-size: 9px;
+}
+.ms-lines {
+  padding: 4px 10px 20px;
+  display: grid;
+  gap: 6px;
+}
+.ms-lines i {
+  height: 6px;
+  border-radius: 4px;
+  background: var(--champagne);
+}
+.ms-lines i:nth-child(2) {
+  width: 80%;
+}
+.ms-lines i:nth-child(3) {
+  width: 60%;
+}
+.ms-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 10px;
+  padding: 0 10px;
+}
+.ms-hero.tall {
+  height: 220px;
+  margin: 0;
+}
+.ms-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.ms-copy small {
+  color: var(--muted);
+  letter-spacing: 0.14em;
+}
+.ms-copy .ms-cta {
+  margin: 4px 0 0;
+  align-self: flex-start;
+}
+.ms-products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 14px 10px 20px;
+  color: var(--muted);
+}
+.ms-products span {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: linear-gradient(160deg, var(--champagne), var(--sand));
+  margin-bottom: 4px;
+}
+.ms-hero.full {
+  height: 320px;
+  margin: 0;
+  border-radius: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ms-book {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 254, 251, 0.92);
+  padding: 6px;
+  border-radius: 8px;
+}
+.ms-book span {
+  padding: 5px 8px;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+}
+.ms-book b {
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 600;
+}
+
+.phone {
+  position: absolute;
+  width: 21%;
+  min-width: 110px;
+  right: 2%;
+  bottom: -4%;
+}
+.phone-inner {
+  border-radius: 26px;
+  padding: 7px;
+  background: #1a1f1c;
+  box-shadow: var(--shadow-lift);
+}
+.phone-screen {
+  border-radius: 20px;
+  overflow: hidden;
+  height: clamp(220px, 24vw, 330px);
+  background: var(--paper);
+}
+.phone .b-scroll {
+  animation-name: phone-scroll;
+}
+@keyframes phone-scroll {
+  0%,
+  15% {
+    transform: translateY(0);
+  }
+  85%,
+  100% {
+    transform: translateY(calc(-100% + clamp(220px, 24vw, 330px)));
+  }
+}
+.phone .ms {
+  font-size: 7px;
+}
+.phone .ms-hero-t {
+  font-size: 16px;
+}
+.perf-chip {
+  position: absolute;
+  left: 0;
+  bottom: 2%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 14px;
+  background: rgba(255, 254, 251, 0.92);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  font-size: 12px;
+}
+.perf-chip b {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 14px;
+}
+.perf-chip span {
+  color: var(--muted);
+}
+@media (max-width: 960px) {
+  .w-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .showcase {
+    height: 70vw;
+    min-height: 320px;
+  }
+}
+

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-591 -591 1182 1182" role="img" aria-label="VISVELL"><defs><clipPath id="vtop"><rect x="-200" y="0" width="1400" height="1000"/></clipPath></defs>
+  <circle r="577" fill="none" stroke="#4A2E24" stroke-width="9"/>
+  <path d="M513.6,-81.3 A520,520 0 0 0 81.3,-513.6 M-81.3,-513.6 A520,520 0 0 0 -513.6,-81.3 M-513.6,81.3 A520,520 0 0 0 513.6,81.3 " fill="none" stroke="#4A2E24" stroke-width="6" stroke-linecap="round"/>
+  <path d="M459.9,-114.7 A474,474 0 0 0 114.7,-459.9 M-114.7,-459.9 A474,474 0 0 0 -459.9,-114.7 M-459.9,114.7 A474,474 0 0 0 459.9,114.7 " fill="none" stroke="#4A2E24" stroke-width="6" stroke-linecap="round"/>
+  <g transform="rotate(0)"><polyline points="-44,-486 0,-456 44,-486" fill="none" stroke="#4A2E24" stroke-width="7" stroke-linejoin="miter"/><polyline points="-34,-522 0,-492 34,-522" fill="none" stroke="#4A2E24" stroke-width="7" stroke-linejoin="miter"/><circle cx="0" cy="-548" r="7" fill="#4A2E24"/></g><g transform="rotate(-90)"><polyline points="-44,-486 0,-456 44,-486" fill="none" stroke="#4A2E24" stroke-width="7" stroke-linejoin="miter"/><polyline points="-34,-522 0,-492 34,-522" fill="none" stroke="#4A2E24" stroke-width="7" stroke-linejoin="miter"/><circle cx="0" cy="-548" r="7" fill="#4A2E24"/></g><g transform="rotate(90)"><polyline points="-44,-486 0,-456 44,-486" fill="none" stroke="#4A2E24" stroke-width="7" stroke-linejoin="miter"/><polyline points="-34,-522 0,-492 34,-522" fill="none" stroke="#4A2E24" stroke-width="7" stroke-linejoin="miter"/><circle cx="0" cy="-548" r="7" fill="#4A2E24"/></g>
+  <g transform="translate(-432,-254.65895) scale(0.96)"><g fill="none" stroke="#4A2E24" stroke-width="47" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#vtop)">
+    <polygon points="40.7,23.5 411.3,23.5 226.0,344.9"/>
+    <polyline points="676.0,23.5 880.0,23.5 450.0,772.0 262.0,442.0"/>
+    <polyline points="700.0,-32.0 432.0,456.0 302.0,228.0"/>
+  </g>
+  <path d="M208,94 L268,94 L308,160 L322,196 L300,206 L254,124 L230,124 Z" fill="#4A2E24"/></g>
+</svg>

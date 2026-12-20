@@ -1,0 +1,724 @@
+/* ---------- portal hero (founder's sketch) ---------- */
+.portal {
+  position: relative;
+  height: 680vh;
+  background: #f3ede4; /* sky colour of the portal photo while it loads */
+}
+.portal.is-phone {
+  height: 560vh;
+  background: linear-gradient(180deg, #fbf8f3 0%, #f2ebe1 60%);
+}
+.portal-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.portal-scene {
+  position: absolute;
+  will-change: transform;
+}
+.portal-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+.is-phone .portal-scene img {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+}
+/* soft white light on the text side so the copy always reads */
+.portal-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 254, 251, 0.9) 0%, rgba(255, 254, 251, 0.62) 30%, rgba(255, 254, 251, 0) 56%);
+}
+.is-phone .portal-wash {
+  background: linear-gradient(180deg, rgba(255, 254, 251, 0.96) 0%, rgba(255, 254, 251, 0.85) 34%, rgba(255, 254, 251, 0) 52%);
+}
+.portal-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  box-shadow:
+    0 0 0 2px rgba(241, 217, 162, 0.9),
+    0 0 40px 6px rgba(233, 190, 110, 0.55),
+    inset 0 0 60px 10px rgba(255, 236, 196, 0.6);
+}
+.portal-window {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path, opacity;
+}
+.world {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #f6f1ea;
+}
+.world img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  user-select: none;
+}
+.world-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(20, 17, 15, 0.42) 0%, rgba(20, 17, 15, 0) 42%);
+}
+.world-cap {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(24px, 6vh, 64px);
+  width: min(460px, calc(100% - 2 * var(--gutter)));
+  padding: 22px 24px 20px;
+  border-radius: 22px;
+  background: rgba(255, 254, 251, 0.82);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 30px 80px -30px rgba(20, 17, 15, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.world-cap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.world-no {
+  font-family: var(--f-display);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: var(--gold-deep);
+}
+.world-no span {
+  color: var(--muted);
+}
+.world-name {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.05;
+  margin: 0 0 8px;
+}
+.world-line {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+}
+.world-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--f-display);
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--gold);
+  transition: gap 0.25s var(--ease), color 0.25s;
+}
+.world-link:hover {
+  gap: 14px;
+  color: var(--gold-deep);
+}
+.portal-copy-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-top: 70px;
+  will-change: opacity, transform;
+}
+.is-phone .portal-copy-wrap {
+  align-items: flex-start;
+  padding-top: 104px;
+}
+.portal-copy .wrap > * {
+  max-width: min(640px, 52vw);
+}
+.is-phone .portal-copy .wrap > * {
+  max-width: none;
+}
+.portal-copy {
+  width: 100%;
+}
+.portal-copy .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.is-phone .portal-copy .wrap {
+  gap: 16px;
+}
+.tagline {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+/* hero headline: one elegant upright serif (founder asked for a different writing style here) */
+.hero-h1 {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-weight: 500;
+  font-size: clamp(42px, 5.8vw, 92px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+.hero-h1 em {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  background: var(--gold-sheen);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 7s var(--ease-in-out) infinite;
+  padding-right: 0.04em;
+}
+.is-phone .tagline {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+}
+.is-phone .hero-h1 {
+  font-size: clamp(38px, 11vw, 52px);
+}
+.is-phone .portal-copy .lead {
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-display);
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.is-phone .scroll-cue {
+  display: none;
+}
+.scroll-cue i {
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: cue 2.2s var(--ease-in-out) infinite;
+  transform-origin: top;
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+.world-rail {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: opacity 0.4s var(--ease);
+}
+.world-rail button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: rgba(255, 254, 251, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.25s, color 0.25s;
+}
+.world-rail button:hover {
+  color: var(--ink);
+  background: rgba(255, 254, 251, 0.8);
+}
+.world-rail button.on {
+  background: rgba(255, 254, 251, 0.94);
+  color: var(--ink);
+  box-shadow: 0 8px 24px -12px rgba(20, 17, 15, 0.4);
+}
+.rail-no {
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+.world-rail button.on .rail-no {
+  color: var(--gold-deep);
+}
+.rail-name {
+  font-family: var(--f-display);
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .world-rail {
+    top: auto;
+    bottom: auto;
+    top: 84px;
+    right: 50%;
+    transform: translateX(50%);
+    flex-direction: row;
+    gap: 6px;
+  }
+  .world-rail .rail-name {
+    display: none;
+  }
+  .world-rail button {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    background: rgba(255, 254, 251, 0.35);
+  }
+  .world-cap {
+    left: 14px;
+    right: 14px;
+    width: auto;
+    bottom: 16px;
+    padding: 18px 18px 16px;
+  }
+  .world-line {
+    font-size: 15px;
+  }
+}
+
+/* static version (reduced motion) */
+.portal-static {
+  height: auto;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.portal-static .static-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+.portal-static .portal-copy {
+  position: relative;
+  padding: 120px 0 60px;
+}
+.worlds-grid .wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.wg-item {
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.wg-item img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  width: 100%;
+}
+.wg-cap {
+  padding: 22px;
+  display: grid;
+  gap: 8px;
+}
+@media (max-width: 860px) {
+  .worlds-grid .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- FAQ ---------- */
+.faq-wrap {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 64px;
+  padding: 18px 0;
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-size: clamp(18px, 1.6vw, 22px);
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary i {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.faq summary i::before,
+.faq summary i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 18px;
+  height: 1.5px;
+  background: var(--gold-deep);
+  transition: transform 0.3s var(--ease);
+}
+.faq summary i::after {
+  transform: rotate(90deg);
+}
+.faq details[open] summary i::after {
+  transform: rotate(0deg);
+}
+.faq p {
+  margin: 0 0 22px;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+@media (max-width: 860px) {
+  .faq-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- founder (last section) ---------- */
+.founder {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(80px, 10vw, 140px) 0 0;
+  /* bright, backlit white like the photo itself, warming to the gold of the site */
+  background:
+    radial-gradient(60% 70% at 30% 45%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #fffefb 0%, #f7f1e8 100%);
+}
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+.founder-photo {
+  position: relative;
+  align-self: end;
+  /* the whole group multiplies onto the section light, so the photo's white backdrop disappears */
+  mix-blend-mode: multiply;
+}
+.founder-photo img {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  /* the photo's white backdrop melts into the section light: no cut-out edge */
+  mix-blend-mode: multiply;
+  /* soft edges on every side, so the photo melts into the light instead of sitting in a box */
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 18%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 78%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 18%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+.founder-halo {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 72%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid rgba(184, 134, 63, 0.55);
+  box-shadow:
+    0 0 0 14px rgba(184, 134, 63, 0.05),
+    0 0 80px 10px rgba(241, 217, 162, 0.45);
+}
+.founder-text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: clamp(60px, 9vw, 130px);
+}
+.founder-sign {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.founder-sign strong {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 20px;
+}
+.founder-sign span {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 860px) {
+  .founder-grid {
+    grid-template-columns: 1fr;
+  }
+  .founder-text {
+    order: -1;
+    padding-bottom: 0;
+  }
+  .founder-photo img {
+    margin: 0 auto;
+  }
+}
+
+/* ---------- brief form ---------- */
+.brief {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+.brief-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.brief-contact {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.brief-contact li {
+  display: grid;
+  gap: 2px;
+}
+.brief-contact span {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.brief-contact a {
+  font-family: var(--f-display);
+  font-size: 18px;
+  border-bottom: 1px solid transparent;
+  justify-self: start;
+}
+.brief-contact a:hover {
+  border-color: var(--gold);
+}
+.brief-form {
+  display: grid;
+  gap: 26px;
+}
+.choice {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.choice legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.choice .hint {
+  font-family: var(--f-body);
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--ivory);
+  font-size: 14.5px;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.chip:hover {
+  border-color: var(--gold);
+}
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  transition: background-color 0.2s;
+}
+.chip.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+.chip.on .chip-dot {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+}
+.sub-options {
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 1px dashed rgba(184, 134, 63, 0.45);
+}
+.other-input,
+.brief-form input,
+.brief-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.other-input {
+  margin-top: 10px;
+}
+.brief-form input:focus,
+.brief-form textarea:focus,
+.other-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(184, 134, 63, 0.18);
+}
+.brief-form textarea {
+  resize: vertical;
+}
+.brief-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.brief-form .field {
+  display: grid;
+  gap: 8px;
+}
+.brief-form .field input,
+.brief-form .field textarea {
+  color: var(--ink);
+  background: #fff;
+  font-size: 16px;
+}
+.brief-form .field textarea::placeholder,
+.other-input::placeholder {
+  color: #9a8f86;
+}
+.brief-form .field label {
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 15px;
+}
+.brief-form .field label span {
+  color: var(--terra);
+}
+.field.has-err input {
+  border-color: var(--terra);
+}
+.field-err {
+  margin: 0;
+  font-size: 13.5px;
+  color: #9b4527;
+}
+.brief-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.brief-submit .form-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.brief-done {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+}
+@media (max-width: 960px) {
+  .brief {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .fields,
+  .brief-two {
+    grid-template-columns: 1fr;
+  }
+  .brief {
+    padding: 22px 18px;
+  }
+}

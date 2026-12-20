@@ -1,0 +1,232 @@
+.walk {
+  position: relative;
+  height: 520vh;
+  background: #efe6d6;
+}
+.walk-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.walk-sticky canvas {
+  touch-action: pan-y;
+}
+.walk-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.walk-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, var(--ivory), var(--champagne));
+}
+.walk-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 252, 246, 0.92) 0%, rgba(255, 252, 246, 0.55) 32%, rgba(255, 252, 246, 0) 60%),
+    linear-gradient(0deg, rgba(255, 252, 246, 0.6) 0%, rgba(255, 252, 246, 0) 26%);
+}
+.walk-intro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 170px;
+  pointer-events: none;
+}
+.walk-intro .p-hero-copy > * {
+  pointer-events: auto;
+}
+.walk-title {
+  font-size: clamp(44px, 6.6vw, 100px);
+}
+.walk-hud {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(16px, 3vw, 32px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  pointer-events: none;
+}
+.walk-hud > * {
+  pointer-events: auto;
+}
+.hud-card {
+  width: min(380px, 100%);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: rgba(255, 254, 251, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  min-height: 150px;
+}
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.hud-no {
+  font-family: var(--f-display);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gold-deep);
+}
+.hud-title {
+  font-family: var(--f-display);
+  font-size: 24px;
+  font-weight: 400;
+}
+.hud-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.hud-bar {
+  margin-top: 14px;
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.hud-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold-deep));
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.hud-map {
+  position: relative;
+  width: 200px;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: rgba(255, 254, 251, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+.plan-svg {
+  width: 100%;
+  height: auto;
+}
+.hud-plan-btn {
+  position: absolute;
+  top: -18px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--emerald);
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.2s;
+}
+.hud-plan-btn:hover {
+  background: var(--emerald-2);
+}
+.walk-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-family: var(--f-display);
+}
+.walk-hint-line {
+  width: 1px;
+  height: 40px;
+  background: var(--gold-deep);
+}
+.plan-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-ui);
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  padding: 100px var(--gutter) 40px;
+}
+.plan-inner {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.plan-big {
+  max-width: 560px;
+  width: 100%;
+  justify-self: center;
+}
+@media (max-width: 860px) {
+  .walk-vignette {
+    background: linear-gradient(180deg, rgba(255, 252, 246, 0.9) 0%, rgba(255, 252, 246, 0.4) 45%, rgba(255, 252, 246, 0) 60%);
+  }
+  .walk-intro {
+    align-items: flex-start;
+    padding-top: 110px;
+  }
+  .hud-map {
+    width: 130px;
+  }
+  .hud-card {
+    min-height: 0;
+    padding: 14px 16px;
+  }
+  .hud-title {
+    font-size: 19px;
+  }
+  .walk-hint {
+    display: none;
+  }
+  .hud-top .concept-tag {
+    display: none;
+  }
+  .hud-map {
+    width: 110px;
+    padding: 6px;
+  }
+  .hud-plan-btn {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .plan-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .plan-big {
+    max-width: 320px;
+  }
+}
