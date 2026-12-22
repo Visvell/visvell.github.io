@@ -14,6 +14,6 @@ export const site = {
   instagram: '', // e.g. 'https://instagram.com/visvell'
   city: 'India · working worldwide',
   // Optional: a form service URL (e.g. https://formspree.io/f/xxxx) so briefs arrive without the visitor's email app.
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/xqpbgang',
   founder: { name: 'Ritik Mehra', role: 'Founder & Creative Director' },
 }
