@@ -704,6 +704,15 @@
   font-size: 13.5px;
   color: var(--muted);
 }
+.brief-form .privacy-note {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 0;
+  line-height: 1.6;
+}
+.privacy-note a {
+  text-decoration: underline;
+}
 .brief-done {
   display: grid;
   gap: 10px;

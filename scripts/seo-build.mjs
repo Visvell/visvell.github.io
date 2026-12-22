@@ -23,6 +23,24 @@ let base = readFileSync(join(dist, 'index.html'), 'utf8')
 // contact details in the schema always follow src/data/site.js
 base = base.replaceAll('"email": "visvellstudio@gmail.com"', `"email": "${site.email}"`).replaceAll('"telephone": "+91 74159 81661"', `"telephone": "${site.phone}"`)
 
+// Security policy: the browser may only load code, fonts and media from this site.
+// The form service is allowed only when formEndpoint is set in src/data/site.js.
+const formOrigin = site.formEndpoint ? ` ${new URL(site.formEndpoint).origin}` : ''
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "media-src 'self'",
+  `connect-src 'self' data: blob:${formOrigin}`,
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  `form-action 'self'${formOrigin}`,
+].join('; ')
+base = base.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <meta name="referrer" content="strict-origin-when-cross-origin" />`)
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

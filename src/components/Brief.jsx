@@ -16,6 +16,8 @@ import { Arrow, Reveal } from './ui'
 const timelines = ['As soon as possible', 'Within a month', '1 to 3 months', 'Flexible']
 const budgets = ['Under ₹1 lakh', '₹1 to 3 lakh', '₹3 to 10 lakh', '₹10 lakh +', 'Not sure yet']
 const NOT_SURE = 'Not sure yet'
+// Longest text each box accepts
+const LIMITS = { name: 80, company: 120, email: 160, phone: 30, message: 1500, other: 120 }
 
 function Chip({ selected, onClick, children, type = 'radio' }) {
   return (
@@ -60,7 +62,7 @@ function ChoiceGroup({ label, hint, options, value, onChange, multi = false, oth
       <AnimatePresence initial={false}>
         {otherOn && onOther && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: 'hidden' }}>
-            <input className="other-input" aria-label={`${label}: other`} placeholder="Tell us in a few words" value={other} onChange={(e) => onOther(e.target.value)} />
+            <input className="other-input" maxLength={LIMITS.other} aria-label={`${label}: other`} placeholder="Tell us in a few words" value={other} onChange={(e) => onOther(e.target.value)} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -89,6 +91,7 @@ export function Brief({ defaultService = '' }) {
   const [form, setForm] = useState({ name: '', company: '', email: '', phone: '', message: '' })
   const [touched, setTouched] = useState({})
   const [tried, setTried] = useState(false)
+  const [trap, setTrap] = useState('') // hidden box: people never see it, spam bots fill it in
   const [status, setStatus] = useState('idle') // idle | sending | sent | mailto | error
 
   const svc = services.find((s) => s.name === field)
@@ -141,6 +144,10 @@ export function Brief({ defaultService = '' }) {
       document.getElementById(`${uid}-${first}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       return
     }
+    if (trap) {
+      setStatus('sent')
+      return
+    }
     const body = summary()
     if (site.formEndpoint) {
       try {
@@ -148,7 +155,7 @@ export function Brief({ defaultService = '' }) {
         const r = await fetch(site.formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...form, field, needs: subs, industry, timeline, budget, summary: body }),
+          body: JSON.stringify({ ...form, field, needs: subs, industry, timeline, budget, summary: body, _gotcha: trap }),
         })
         setStatus(r.ok ? 'sent' : 'error')
         return
@@ -271,6 +278,7 @@ export function Brief({ defaultService = '' }) {
                       autoComplete={ac}
                       inputMode={k === 'phone' ? 'tel' : undefined}
                       required
+                      maxLength={LIMITS[k]}
                       aria-invalid={!!show(k)}
                       aria-describedby={show(k) ? `${uid}-${k}-err` : undefined}
                       value={form[k]}
@@ -291,6 +299,7 @@ export function Brief({ defaultService = '' }) {
                 <textarea
                   id={`${uid}-message`}
                   name="message"
+                  maxLength={LIMITS.message}
                   rows={4}
                   placeholder="Location, size, references, launch date, the feeling you want…"
                   value={form.message}
@@ -298,15 +307,31 @@ export function Brief({ defaultService = '' }) {
                 />
               </div>
 
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor={`${uid}-trap`}>Leave this empty</label>
+                <input id={`${uid}-trap`} name="_gotcha" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+              </div>
+
               <div className="brief-submit">
                 <button className="btn btn-gold" type="submit" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Sending…' : 'Send the brief'} <Arrow size={16} />
                 </button>
                 <p className="form-note" role="status">
-                  {status === 'mailto' && 'Your email app should now be open with the brief filled in. Just press send.'}
-                  {status === 'error' && `Something went wrong. Please email us at ${site.email}.`}
-                  {status === 'idle' && 'Fields marked * are required. We never share your details.'}
+                  {status === 'mailto' && 'If your email app opened, press send there and the brief reaches us. If nothing opened, use WhatsApp or write to us.'}
+                  {status === 'error' && `Something went wrong. Your brief was not sent. Please use WhatsApp or email us at ${site.email}.`}
+                  {status === 'idle' && 'Fields marked * are required.'}
                 </p>
+                {(status === 'mailto' || status === 'error') && site.whatsapp && (
+                  <a className="btn btn-ghost" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(summary())}`} target="_blank" rel="noopener noreferrer">
+                    Send on WhatsApp
+                  </a>
+                )}
+              </div>
+              <div className="form-note privacy-note">
+                <strong>Your privacy.</strong> We ask for your name, company, email, phone and project details only to reply to
+                your enquiry and prepare a proposal. We do not sell them or use them for advertising.
+                {site.formEndpoint ? ' A form service delivers your brief to our inbox.' : ' Your brief reaches us through email or WhatsApp.'}{' '}
+                To see, correct or delete your details, write to <a href={`mailto:${site.email}`}>{site.email}</a>.
               </div>
             </form>
           )}
